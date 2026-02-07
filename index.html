@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Rose Day ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #ffe6ee, #ffd1dc);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 350px;
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #e6005c;
+      font-size: 2.2rem;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #444;
+      margin: 15px 0;
+    }
+
+    button {
+      background: #ff4d79;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: #e6005c;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Falling roses & hearts */
+    .fall {
+      position: fixed;
+      top: -20px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Happy Rose Day 🌹</h1>
+    <p>
+      To the one who makes my days brighter,  
+      my smiles wider, and my heart happier 💕
+    </p>
+    <button onclick="showSurprise()">Give you a rose 🌹</button>
+  </div>
+
+  <div class="card hidden" id="surprise">
+    <h1>For You ❤️</h1>
+    <p>
+      This rose is a tiny symbol of how much I adore you.  
+      Thank you for being *you* 🌹🥰
+    </p>
+    <p style="font-size: 0.9rem;">Happy Rose Day, my favorite person 💌</p>
+  </div>
+
+  <script>
+    function showSurprise() {
+      document.getElementById("card").classList.add("hidden");
+      document.getElementById("surprise").classList.remove("hidden");
+      startFalling();
+    }
+
+    function startFalling() {
+      setInterval(() => {
+        const item = document.createElement("div");
+        item.classList.add("fall");
+        item.innerHTML = Math.random() > 0.5 ? "🌹" : "❤️";
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(item);
+
+        setTimeout(() => {
+          item.remove();
+        }, 6000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
